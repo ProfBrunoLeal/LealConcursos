@@ -108,6 +108,18 @@ summary small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
 .video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 25px rgba(0,0,0,.1);margin-bottom:20px}
 .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 </style>
+<style>
+#tab-matemagica .tm-hero{background:linear-gradient(135deg,#54258f,#783eb8);color:#fff;border-radius:24px;padding:clamp(22px,5vw,40px);margin-bottom:24px}
+#tab-matemagica .tm-hero h2{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15}
+#tab-matemagica .tm-hero p{max-width:38em}
+#tab-matemagica .tm-label{font-weight:700;color:#ffe59a}
+#tab-matemagica .tm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:16px 0 28px}
+#tab-matemagica .tm-number{display:grid;place-items:center;min-height:100px;border-radius:14px;background:var(--tm-color,#6535a5);color:white;font-size:2.8rem;font-weight:800;margin-bottom:12px}
+#tab-matemagica .tm-link{display:inline-block;margin-top:12px;background:#6334a5;color:white}
+#tab-matemagica .tm-hero .btn{background:#ffe59a;color:#38215d}
+#tab-matemagica .tm-characters{margin-bottom:24px}
+#tab-matemagica a:focus-visible{outline:3px solid #e5a72d;outline-offset:3px}
+</style>
 </head>
 <body>
 
@@ -249,6 +261,7 @@ summary small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
     <button class="tab-btn" data-tab="tab-professor" onclick="openTab(event, 'tab-professor')">🎓 O Professor</button>
     <button class="tab-btn" data-tab="tab-bizu" onclick="openTab(event, 'tab-bizu')">💡 Bizus</button>
     <button class="tab-btn" data-tab="tab-materiais" onclick="openTab(event, 'tab-materiais')">📄 Material Gratuito</button>
+    <button class="tab-btn" data-tab="tab-matemagica" onclick="openTab(event, 'tab-matemagica')">🌈 Turma da Matemágica</button>
   </div>
 </div>
 
@@ -671,6 +684,19 @@ summary small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
     </section>
   </div>
 
+<!-- ABA: TURMA DA MATEMÁGICA -->
+<div id="tab-matemagica" class="tab-content">
+<section aria-labelledby="tm-title">
+<div class="tm-hero"><span class="tm-label">🌈 Música, números e diversão</span><h2 id="tm-title">A Turma da Matemágica</h2><p>Aprender matemática nunca foi tão divertido! Uma aventura musical para crianças, especialmente de 6 a 8 anos, com Sophia, Lia e Pipo.</p><a class="btn" href="https://www.youtube.com/@turmadamatemagica" target="_blank" rel="noopener noreferrer">▶ Conheça nosso canal no YouTube</a></div>
+<h2>🎵 Vamos cantar a tabuada?</h2><p class="lead">Explore as músicas da turma e pratique a multiplicação brincando.</p>
+<div class="tm-grid"><article class="card"><div class="tm-number" style="--tm-color:#6535a5" aria-hidden="true">2 ×</div><h3>Tabuada do 2</h3><p>Cante, repita e pratique a multiplicação!</p><a class="btn sm tm-link" href="https://www.youtube.com/@turmadamatemagica/search?query=tabuada%20do%202" target="_blank" rel="noopener noreferrer">Encontrar música no canal</a></article>
+<article class="card"><div class="tm-number" style="--tm-color:#126a91" aria-hidden="true">3 ×</div><h3>Tabuada do 3</h3><p>Cante, repita e pratique a multiplicação!</p><a class="btn sm tm-link" href="https://www.youtube.com/@turmadamatemagica/search?query=tabuada%20do%203" target="_blank" rel="noopener noreferrer">Encontrar música no canal</a></article>
+<article class="card"><div class="tm-number" style="--tm-color:#a34c16" aria-hidden="true">4 ×</div><h3>Tabuada do 4</h3><p>Cante, repita e pratique a multiplicação!</p><a class="btn sm tm-link" href="https://www.youtube.com/@turmadamatemagica/search?query=tabuada%20do%204" target="_blank" rel="noopener noreferrer">Encontrar música no canal</a></article>
+<article class="card"><div class="tm-number" style="--tm-color:#23754c" aria-hidden="true">5 ×</div><h3>Tabuada do 5</h3><p>Cante, repita e pratique a multiplicação!</p><a class="btn sm tm-link" href="https://www.youtube.com/@turmadamatemagica/search?query=tabuada%20do%205" target="_blank" rel="noopener noreferrer">Encontrar música no canal</a></article></div>
+<h2>Conheça a turminha</h2><div class="grid tm-characters"><article class="card"><div class="ico" aria-hidden="true">🌟</div><h3>Sophia</h3><p>Curiosidade e imaginação para descobrir o mundo dos números.</p></article><article class="card"><div class="ico" aria-hidden="true">🎵</div><h3>Lia</h3><p>Aprendizado com música, alegria e novas descobertas.</p></article><article class="card"><div class="ico" aria-hidden="true">🤖</div><h3>Pipo</h3><p>O amigo robô que acompanha as aventuras matemáticas.</p></article></div>
+<article class="card"><h3>Para pais e educadores</h3><p>Utilize as músicas como apoio às atividades de matemática. Incentive as crianças a cantar, contar objetos e repetir as operações no próprio ritmo. Novas atividades e jogos poderão ser acrescentados a este espaço.</p><a class="btn sm tm-link" href="https://www.youtube.com/@turmadamatemagica/videos" target="_blank" rel="noopener noreferrer">Explorar vídeos do canal</a></article>
+</section></div>
+
 </main>
 
 <footer>
@@ -717,6 +743,8 @@ function switchToTab(tabId) {
 window.addEventListener("DOMContentLoaded", function() {
   if (window.location.hash === "#curso-online") {
     switchToTab("tab-curso-online");
+  } else if (window.location.hash === "#matemagica") {
+    switchToTab("tab-matemagica");
   }
 });
 </script>
