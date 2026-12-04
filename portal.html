@@ -34,8 +34,11 @@ let db=null,attemptId=null,questions=[],answers=[],position=0,busy=false;
 let catalog=[],catalogLoaded=false;
 const setBusy=state=>{busy=state;for(const id of ['login','signup','start','resume','finish','prev','next','logout','another','anotherTop','homeTop','homeBottom'])$(id).disabled=state;updateStartState()};
 function errorText(error){return error?.message||String(error||'Erro desconhecido')}
-function validQuestions(q){return Array.isArray(q)&&q.length>0&&q.every(x=>typeof x.questao_id==='string'&&typeof x.enunciado==='string'&&Array.isArray(x.alternativas)&&x.alternativas.length===5)}
-function loadQuiz(data){if(!data?.simulado_id||!validQuestions(data.questoes))throw Error('O servidor retornou um simulado inválido.');attemptId=data.simulado_id;questions=data.questoes;answers=questions.map(q=>q.resposta||'');position=0;show('quizPanel');renderQuestion()}
+const CHOICE_LETTERS='ABCDE';
+function validAlternatives(value){return Array.isArray(value)&&(value.length===4||value.length===5)&&value.every(v=>typeof v==='string'&&v.trim())}
+function canAnswer(value,options){return typeof value==='string'&&/^[A-E]$/.test(value)&&CHOICE_LETTERS.indexOf(value)<options.length}
+function validQuestions(q){return Array.isArray(q)&&q.length>0&&q.every(x=>x&&typeof x.questao_id==='string'&&typeof x.enunciado==='string'&&validAlternatives(x.alternativas))}
+function loadQuiz(data){if(!data?.simulado_id||!validQuestions(data.questoes))throw Error('O servidor retornou um simulado inválido.');attemptId=data.simulado_id;questions=data.questoes;answers=questions.map(q=>canAnswer(q.resposta,q.alternativas)?q.resposta:'');position=0;show('quizPanel');renderQuestion()}
 function mathRender(el){if(typeof window.renderMathInElement!=='function')return false;window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,trust:false,maxExpand:1000,maxSize:20});return true}
 function renderSafeMath(el){try{mathRender(el)}catch(e){console.warn("Falha na renderização matemática",e)}}
 function renderContent(el,value){
@@ -109,7 +112,7 @@ function renderReviewItem(root,item,i,original){
   }
   const chosen=String(item.resposta_aluno||'').toUpperCase();
   const correct=String(item.gabarito||'').toUpperCase();
-  if(original&&Array.isArray(original.alternativas)&&original.alternativas.length===5){
+  if(original&&validAlternatives(original.alternativas)){
     original.alternativas.forEach((value,index)=>{
       const letter='ABCDE'[index];
       const option=document.createElement('div');option.className='review-option';
@@ -128,7 +131,7 @@ function renderReviewItem(root,item,i,original){
 }
 async function finish(){
   if(busy||!attemptId)return;
-  const missing=answers.filter(x=>!x).length;
+  const missing=questions.filter((q,i)=>!canAnswer(answers[i],q.alternativas)).length;
   if(missing){msg(`Responda todas as questões antes de finalizar. Faltam ${missing}.`,'error');return}
   if(!confirm('Finalizar definitivamente este simulado e receber a correção?'))return;
   setBusy(true);
