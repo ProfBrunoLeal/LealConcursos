@@ -3,7 +3,10 @@
 button:disabled{opacity:.5;cursor:not-allowed}#choices{padding:12px;background:#f3f7fb;border-radius:12px;margin:12px 0}#questionType{background:#fff8e5}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}.bulk{background:#f3f7fb;padding:12px;border-radius:12px;margin-top:15px}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script><style>#mathPreview{padding:14px;background:#f3f7fb;border-radius:12px;margin:12px 0}#mathPreview p{white-space:pre-wrap;overflow-wrap:anywhere}.katex-display{overflow-x:auto;overflow-y:hidden;padding:5px}</style></head><body><header><div class="wrap"><div class="brand">LEAL CONCURSOS</div><div class="gold">#incomparável · Painel do Professor · V4 — Publicação em lote</div></div></header><main class="wrap">
 <section class="card" id="setup"><h1>Conectar ao banco</h1><p class="muted">Use somente a chave pública (publishable ou anon). Nunca insira service_role ou secret.</p><label>URL do projeto Supabase</label><input id="url" placeholder="https://seu-projeto.supabase.co" autocapitalize="off"><label>Chave pública (publishable ou anon)</label><input id="key" placeholder="sb_publishable_... ou chave anon" autocapitalize="off"><button id="connect">Conectar</button></section>
 <section class="card hidden" id="login"><h1>Login do professor</h1><label>E-mail</label><input id="email" type="email" autocomplete="username"><label>Senha</label><input id="password" type="password" autocomplete="current-password"><button id="signin">Entrar</button><p class="muted">O usuário precisa existir em Authentication e ter papel admin ou editor na tabela perfis.</p></section>
-<section class="card hidden" id="panel"><div class="flex"><h1 style="flex:3">Banco de questões</h1><button class="alt" id="logout">Sair</button></div><p id="who" class="muted"></p><p><strong id="count">0</strong> questões carregadas (até 200).</p><button id="new" class="alt">+ Nova questão</button> <button id="toggleImporter" class="alt">Importar lote (v2 compatível)</button> <button id="toggleTopics" class="alt hidden">+ Cadastrar assunto</button><div class="bulk" id="bulk"><label>Disciplina</label><select id="fd"></select><label>Assunto</label><select id="ft"></select><label>Situação</label><select id="fs"><option value="">Todas</option><option value="rascunho">Rascunho</option><option value="revisao">Em revisão</option><option value="aprovada">Aprovada</option><option value="publicada">Publicada</option></select><label><input type="checkbox" id="all"> Selecionar todas as filtradas</label><p id="selCount"></p><div class="flex"><button id="pub">Publicar selecionadas</button><button id="arc" class="danger">Arquivar selecionadas</button></div><p id="bulkMsg" role="status" style="white-space:pre-wrap"></p></div><div id="list"></div></section>
+<section class="card hidden" id="panel"><div class="flex"><h1 style="flex:3">Banco de questões</h1><button class="alt" id="logout">Sair</button></div><p id="who" class="muted"></p><p><strong id="count">0</strong> questões no resultado.</p><button id="new" class="alt">+ Nova questão</button> <button id="toggleImporter" class="alt">Importar lote (v2 compatível)</button> <button id="toggleTopics" class="alt hidden">+ Cadastrar assunto</button><div class="bulk" id="filters">
+<form id="searchForm"><label for="searchQuery">Buscar no banco</label><input id="searchQuery" type="search" maxlength="150" placeholder="Enunciado, fonte ou identificador"><div class="flex"><button id="searchBtn" class="alt" type="submit">Buscar</button><button id="clearFilters" class="alt" type="button">Limpar filtros</button></div></form>
+<label for="fd">Disciplina</label><select id="fd"></select><label for="ft">Assunto</label><select id="ft"></select><label for="fs">Situação</label><select id="fs"><option value="">Todas</option><option value="rascunho">Rascunho</option><option value="revisao">Em revisão</option><option value="aprovada">Aprovada</option><option value="publicada">Publicada</option></select></div><div class="bulk" id="bulk"><label><input type="checkbox" id="all"> Selecionar todas desta página</label><p id="selCount"></p><div class="flex"><button id="pub">Publicar selecionadas</button><button id="arc" class="danger">Arquivar selecionadas</button></div><p id="bulkMsg" role="status" style="white-space:pre-wrap"></p></div><p id="listStatus" role="status" aria-live="polite"></p><div id="list"></div>
+<nav class="flex" aria-label="Páginas do banco de questões"><button class="alt" type="button" id="prevPage">Anterior</button><span id="pageInfo">Página 1</span><button class="alt" type="button" id="nextPage">Próxima</button></nav></section>
 
 <section class="card hidden" id="topicManager"><h2>Cadastrar assunto</h2><p class="muted">Somente administrador. O assunto será vinculado à disciplina selecionada e ficará disponível no importador após o cadastro.</p><label for="newTopicDiscipline">Disciplina</label><select id="newTopicDiscipline"></select><label for="newTopicName">Nome do assunto</label><input id="newTopicName" maxlength="120" placeholder="Ex.: Probabilidade"><div class="flex" style="margin-top:12px"><button id="createTopic" type="button">Cadastrar assunto</button><button id="closeTopics" type="button" class="alt">Fechar</button></div><p id="topicNotice" role="status" aria-live="polite" class="muted"></p></section>
 <section class="card hidden" id="importer"><h2>Importar questões em lote</h2><p class="muted">Cole um JSON com até 10 questões. Tudo será salvo como rascunho. Para múltipla escolha, informe "alternativas" com quatro ou cinco textos e um gabarito correspondente. O importador não altera questões existentes.</p><p>Formato de cada questão: <code>disciplina</code>, <code>assunto</code>, <code>enunciado</code>, <code>gabarito</code>, <code>resolucao</code> e, opcionalmente, <code>fonte</code>, <code>acesso</code> e <code>alternativas</code> (lista de quatro ou cinco textos).</p><label for="batch">Questões (JSON)</label><textarea id="batch" style="min-height:190px" placeholder='[{"disciplina":"Matemática","assunto":"Operações Fundamentais","enunciado":"...","gabarito":"...","resolucao":"...","fonte":"...","acesso":"gratuito"}]'></textarea><div class="flex"><button type="button" id="validateBatch" class="alt">Validar lote</button><button type="button" id="saveBatch" disabled>Importar questões validadas</button></div><p id="batchStatus" role="status" class="muted">Nenhum lote validado.</p><div id="batchPreview"></div></section>
@@ -16,18 +19,104 @@ const show=(id,on)=>$(id).classList.toggle('hidden',!on);
 function notice(s){$('notice').textContent=s}
 function safeURL(s){const u=new URL(s.trim());if(u.protocol!=='https:'||!(/^[a-z0-9-]+\.supabase\.co$/i).test(u.hostname))throw Error('Use a URL HTTPS do projeto Supabase');return u.origin}
 function headers(auth=true){return {'apikey':cfg.key,'Content-Type':'application/json',...(auth&&session?{'Authorization':'Bearer '+session.access_token}:{})}}
-async function req(path,opt={}){const r=await fetch(cfg.url+path,{...opt,headers:{...headers(),...(opt.headers||{})}});let v;try{v=await r.json()}catch{v=null}if(!r.ok)throw Error((v&&(v.message||v.msg||v.error_description||v.error))||'Erro HTTP '+r.status);return v}
+async function reqWithMeta(path,opt={}){
+ const r=await fetch(cfg.url+path,{...opt,headers:{...headers(),...(opt.headers||{})}});
+ let data;try{data=await r.json()}catch{data=null}
+ if(!r.ok){const e=Error((data&&(data.message||data.msg||data.error_description||data.error))||'Erro HTTP '+r.status);e.status=r.status;throw e}
+ return {data,range:r.headers.get('Content-Range')};
+}
+async function req(path,opt={}){return (await reqWithMeta(path,opt)).data}
 async function connect(){try{const url=safeURL($('url').value),key=$('key').value.trim();if(!key||key.startsWith('sb_secret_')||key.includes('service_role'))throw Error('Insira somente a chave pública');cfg={url,key};session=null;show('login',true);show('setup',false);notice('Conectado. Entre com o usuário administrador.')}catch(e){notice(e.message)}}
 async function signIn(){try{const r=await req('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});session=r;const user=await req('/auth/v1/user');const p=await req('/rest/v1/perfis?select=papel&usuario_id=eq.'+encodeURIComponent(user.id));if(!p.length||!['admin','editor'].includes(p[0].papel))throw Error('Usuário sem permissão de professor. Configure o papel no SQL Editor.');role=p[0].papel;$('password').value='';show('login',false);show('panel',true);$('who').textContent='Autenticado como '+user.email+' · '+p[0].papel;await load();notice('Painel conectado ao Supabase.')}catch(e){session=null;role=null;show('panel',false);show('topicManager',false);show('toggleTopics',false);show('editor',false);show('importer',false);show('login',true);notice('Não foi possível entrar: '+e.message)}}
-async function load(){const [d,t,q]=await Promise.all([req('/rest/v1/disciplinas?select=id,nome&order=nome'),req('/rest/v1/assuntos?select=id,nome,disciplina_id&order=nome'),req('/rest/v1/questoes?select=id,assunto_id,enunciado,alternativas,acesso,status,fonte,tipo&order=created_at.desc&limit=200')]);disciplines=d;topics=t;rows=q;selected.clear();const gb=await req('/rest/v1/gabaritos?select=questao_id,resposta,resolucao&limit=200');const m=new Map(gb.map(x=>[x.questao_id,x]));rows.forEach(x=>Object.assign(x,m.get(x.id)||{}));fillSelects();render();refreshTopicManager()}
+const PAGE_SIZE=50;
+let pageIndex=0,totalRows=0,moreRows=false,queryText='',listSeq=0,loadingQuestions=false,batchSeq=0;
+const validUuid = x => typeof x==='string'&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(x);
+function textFilter(t){
+ // Escapa caracteres de LIKE e do grupo OR do PostgREST.
+ const value=t.replace(/[*%_\\]/g,c=>'\\'+c);
+ return '"'+('%'+value+'%').replace(/["\\]/g,c=>'\\'+c)+'"';
+}
+function listingUrl(page,term){
+ const q=new URLSearchParams({select:'id,assunto_id,enunciado,alternativas,acesso,status,fonte,tipo',order:'created_at.desc,id.asc',limit:String(PAGE_SIZE),offset:String(page*PAGE_SIZE)});
+ const d=$('fd').value,t=$('ft').value,st=$('fs').value;
+ if(t)q.set('assunto_id','eq.'+t);
+ else if(d){
+  const ids=topics.filter(x=>x.disciplina_id===d&&validUuid(x.id)).map(x=>x.id);
+  if(!ids.length)return null;
+  q.set('assunto_id','in.('+ids.join(',')+')');
+ }
+ if(st)q.set('status','eq.'+st);
+ if(term){
+  const p=textFilter(term),parts=['enunciado.ilike.'+p,'fonte.ilike.'+p];
+  if(validUuid(term))parts.push('id.eq.'+term);
+  q.set('or','('+parts.join(',')+')');
+ }
+ return '/rest/v1/questoes?'+q.toString();
+}
+function pageControls(){
+ const count=totalRows==null?'—':String(totalRows);
+ $('count').textContent=count;
+ $('pageInfo').textContent=totalRows>0?'Página '+(pageIndex+1)+' de '+Math.ceil(totalRows/PAGE_SIZE):'Página '+(pageIndex+1);
+ $('prevPage').disabled=loadingQuestions||busy||pageIndex===0;
+ $('nextPage').disabled=loadingQuestions||busy||!(totalRows==null?moreRows:(pageIndex+1)*PAGE_SIZE<totalRows);
+ $('searchBtn').disabled=busy;$('clearFilters').disabled=busy;
+}
+async function loadQuestions(target=0){
+ const s=session,seq=++listSeq,isCurrent=()=>s===session&&seq===listSeq;
+ if(!s)return;
+ pageIndex=Math.max(0,target);rows=[];selected.clear();loadingQuestions=true;
+ $('listStatus').textContent='Carregando questões…';render();
+ try{
+  const url=listingUrl(pageIndex,queryText);
+  if(!url){totalRows=0;moreRows=false;$('listStatus').textContent='Nenhum assunto cadastrado nesta disciplina.';return}
+  const {data,range}=await reqWithMeta(url,{headers:{Prefer:'count=exact'}});
+  if(!isCurrent())return;
+  if(!Array.isArray(data))throw Error('Formato inesperado na lista de questões.');
+  const resultCount=String(range||'').match(/\/(\d+)$/);
+  totalRows=resultCount?Number(resultCount[1]):null;
+  moreRows=data.length===PAGE_SIZE;
+  if(!data.length&&pageIndex>0)return await loadQuestions(0);
+  const ids=data.map(x=>x.id).filter(validUuid);
+  const keys=ids.length?await req('/rest/v1/gabaritos?'+new URLSearchParams({
+   select:'questao_id,resposta,resolucao',questao_id:'in.('+ids.join(',')+')'
+  }).toString()):[];
+  if(!isCurrent())return;
+  const m=new Map(keys.map(x=>[x.questao_id,x]));
+  rows=data.map(x=>({...x,...(m.get(x.id)||{})}));
+  $('listStatus').textContent=rows.length?'Mostrando '+(pageIndex*PAGE_SIZE+1)+'–'+(pageIndex*PAGE_SIZE+rows.length)+'.':'Nenhuma questão encontrada.';
+ }catch(e){
+  if(!isCurrent())return;
+  if(e.status===416&&pageIndex>0)return await loadQuestions(0);
+  rows=[];moreRows=false;totalRows=null;
+  $('listStatus').textContent='Não foi possível carregar a lista: '+e.message;
+  throw e;
+ }finally{if(isCurrent()){loadingQuestions=false;render()}}
+}
+function fillFilters(){
+ opts('fd',disciplines);
+ opts('ft',topics.filter(t=>!$('fd').value||t.disciplina_id===$('fd').value));
+}
+async function load(){
+ const s=session;const [d,t]=await Promise.all([req('/rest/v1/disciplinas?select=id,nome&order=nome'),req('/rest/v1/assuntos?select=id,nome,disciplina_id&order=nome')]);
+ if(s!==session)return;
+ disciplines=d;topics=t;fillSelects();fillFilters();refreshTopicManager();
+ await loadQuestions(pageIndex);
+}
 function fillSelects(){const select=$('discipline');select.replaceChildren();for(const d of disciplines){let o=new Option(d.nome,d.id);select.add(o)}updateTopics()}
 function updateTopics(){const sel=$('topic'),old=sel.value;sel.replaceChildren();for(const t of topics.filter(x=>x.disciplina_id===$('discipline').value))sel.add(new Option(t.nome,t.id));if([...sel.options].some(o=>o.value===old))sel.value=old}
 const selected=new Set();let busy=false;
 function opts(id,items){const e=$(id),old=e.value;e.replaceChildren(new Option('Todos',''));for(const x of items)e.add(new Option(x.nome,x.id));if([...e.options].some(o=>o.value===old))e.value=old}
-function visible(){return rows.filter(x=>(!$('fd').value||topics.find(t=>t.id===x.assunto_id)?.disciplina_id===$('fd').value)&&(!$('ft').value||x.assunto_id===$('ft').value)&&(!$('fs').value||x.status===$('fs').value))}
-function sync(){const v=visible();$('selCount').textContent=selected.size+' selecionada(s) de '+v.length+' filtrada(s)';$('all').checked=v.length>0&&v.every(x=>selected.has(x.id));$('all').indeterminate=selected.size>0&&!$('all').checked;for(const id of ['all','pub','arc'])$(id).disabled=busy||role!=='admin'||(id==='all'?!v.length:!selected.size)}
-for(const id of ['fd','ft','fs'])$(id).onchange=()=>{selected.clear();render()};$('all').onchange=()=>{selected.clear();if($('all').checked)for(const x of visible())selected.add(x.id);render()};
-function render(){opts('fd',disciplines);opts('ft',topics.filter(t=>!$('fd').value||t.disciplina_id===$('fd').value));show('bulk',role==='admin');$('count').textContent=rows.length;const list=$('list');list.replaceChildren();for(const x of visible()){let div=document.createElement('div');div.className='item';let tag=document.createElement('span');tag.className='tag';const topic=topics.find(t=>t.id===x.assunto_id);const disc=disciplines.find(d=>d.id===topic?.disciplina_id);tag.textContent=(disc?.nome||'')+' · '+(topic?.nome||'');let p=document.createElement('p');p.textContent=x.enunciado;mathRender(p);let meta=document.createElement('p');meta.className='muted';meta.textContent=x.status+' · '+x.acesso;let b=document.createElement('button');b.className='alt';b.textContent='Editar';b.onclick=()=>edit(x.id);let archive=document.createElement('button');archive.className='danger';archive.textContent='Arquivar';archive.style.marginLeft='8px';archive.disabled=x.status==='rascunho';archive.onclick=()=>archiveQuestion(x.id);const cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.has(x.id);cb.disabled=busy;cb.setAttribute('aria-label','Selecionar questão');cb.onchange=()=>{if(cb.checked)selected.add(x.id);else selected.delete(x.id);sync()};if(role==='admin')div.append(cb);div.append(tag,p,meta,b,archive);list.append(div)}sync()}
+function visible(){return rows}
+function sync(){const v=visible();$('selCount').textContent=selected.size+' selecionada(s) de '+v.length+' nesta página';$('all').checked=v.length>0&&v.every(x=>selected.has(x.id));$('all').indeterminate=selected.size>0&&!$('all').checked;for(const id of ['all','pub','arc'])$(id).disabled=busy||role!=='admin'||(id==='all'?!v.length:!selected.size)}
+function requestPage(index){if(!busy)return loadQuestions(index).catch(()=>{});}
+$('fd').onchange=()=>{$('ft').value='';fillFilters();requestPage(0)};
+$('ft').onchange=$('fs').onchange=()=>requestPage(0);
+$('searchForm').onsubmit=e=>{e.preventDefault();if(!busy){queryText=$('searchQuery').value.trim().slice(0,150);requestPage(0)}};
+$('clearFilters').onclick=()=>{if(busy)return;for(const id of ['fd','ft','fs','searchQuery'])$(id).value='';queryText='';fillFilters();requestPage(0)};
+$('prevPage').onclick=()=>requestPage(Math.max(0,pageIndex-1));
+$('nextPage').onclick=()=>{if(!$('nextPage').disabled)return requestPage(pageIndex+1)};
+$('all').onchange=()=>{selected.clear();if($('all').checked)for(const x of visible())selected.add(x.id);render()};
+function render(){show('bulk',role==='admin');pageControls();const list=$('list');list.replaceChildren();for(const x of visible()){let div=document.createElement('div');div.className='item';let tag=document.createElement('span');tag.className='tag';const topic=topics.find(t=>t.id===x.assunto_id);const disc=disciplines.find(d=>d.id===topic?.disciplina_id);tag.textContent=(disc?.nome||'')+' · '+(topic?.nome||'');let p=document.createElement('p');p.textContent=x.enunciado;mathRender(p);let meta=document.createElement('p');meta.className='muted';meta.textContent=x.status+' · '+x.acesso+(x.fonte?' · '+x.fonte:'');let b=document.createElement('button');b.className='alt';b.textContent='Editar';b.onclick=()=>edit(x.id);let archive=document.createElement('button');archive.className='danger';archive.textContent='Arquivar';archive.style.marginLeft='8px';archive.disabled=x.status==='rascunho';archive.onclick=()=>archiveQuestion(x.id);const cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.has(x.id);cb.disabled=busy;cb.setAttribute('aria-label','Selecionar questão');cb.onchange=()=>{if(cb.checked)selected.add(x.id);else selected.delete(x.id);sync()};if(role==='admin')div.append(cb);div.append(tag,p,meta,b,archive);list.append(div)}sync()}
 async function archiveQuestion(id){
  const x=rows.find(z=>z.id===id);
  if(!x||x.status==='rascunho')return;
@@ -70,34 +159,54 @@ if(payload.status==='publicada'){
 }const publicar=payload.status==='publicada';if(publicar)payload.status='rascunho';let id=editing;if(id){await req('/rest/v1/questoes?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(payload)})}else{const created=await req('/rest/v1/questoes?select=id',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(payload)});id=created[0].id}const gb={questao_id:id,resposta:($('questionType').value==='multipla' ? $('answerChoice').value : $('answer').value.trim()),resolucao:$('solution').value.trim()};await req('/rest/v1/gabaritos?on_conflict=questao_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(gb)});
 if(publicar)await req('/rest/v1/questoes?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({status:'publicada'})});
 reset();await load();notice('Questão e gabarito salvos no Supabase. Confira a situação na lista.')}catch(err){notice('Erro ao salvar: '+err.message+'; confira se o enunciado e o gabarito foram gravados antes de repetir.')}finally{btn.disabled=false}}
-$('connect').onclick=connect;$('signin').onclick=signIn;$('discipline').onchange=updateTopics;$('questionType').onchange=toggleType;$('choiceCount').onchange=()=>{toggleType();$('mathOutput').replaceChildren();$('mathStatus').textContent=''};$('form').onsubmit=save;$('cancel').onclick=reset;$('new').onclick=()=>{reset();show('editor',true);$('editor').scrollIntoView({behavior:'smooth'})};$('logout').onclick=()=>{session=null;role=null;rows=[];selected.clear();cfg=null;show('panel',false);show('topicManager',false);show('toggleTopics',false);show('editor',false);show('importer',false);show('login',false);show('setup',true);$('key').value='';notice('Sessão encerrada.')};
+$('connect').onclick=connect;$('signin').onclick=signIn;$('discipline').onchange=updateTopics;$('questionType').onchange=toggleType;$('choiceCount').onchange=()=>{toggleType();$('mathOutput').replaceChildren();$('mathStatus').textContent=''};$('form').onsubmit=save;$('cancel').onclick=reset;$('new').onclick=()=>{reset();show('editor',true);$('editor').scrollIntoView({behavior:'smooth'})};$('logout').onclick=()=>{session=null;role=null;rows=[];selected.clear();cfg=null;++listSeq;++batchSeq;loadingQuestions=false;pageIndex=0;totalRows=0;moreRows=false;queryText='';for(const id of ['fd','ft','fs','searchQuery'])$(id).value='';show('panel',false);show('topicManager',false);show('toggleTopics',false);show('editor',false);show('importer',false);show('login',false);show('setup',true);$('key').value='';notice('Sessão encerrada.')};
 
 function batchMessage(s){$('batchStatus').textContent=s}
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('pt-BR')}
-function validateBatch(){
+async function findBatchDuplicates(mapped,seekingSession,seq){
+ const keys=new Set(mapped.map(p=>normalize(p.enunciado).replace(/\s+/g,' '))),found=new Set();
+ for(let offset=0;;){
+  if(seekingSession!==session||seq!==batchSeq)return null;
+  const q=await req('/rest/v1/questoes?select=enunciado&order=id.asc&limit=500&offset='+offset);
+  if(!Array.isArray(q))throw Error('Não foi possível conferir duplicatas no banco.');
+  if(!q.length)break;
+  for(const r of q){const n=normalize(r.enunciado).replace(/\s+/g,' ');if(keys.has(n))found.add(n)}
+  if(found.size===keys.size)break;
+  offset+=q.length;
+ }
+ return found;
+}
+async function validateBatch(){
+ const s=session,seq=++batchSeq,raw=$('batch').value;
+ $('validateBatch').disabled=true;
  validatedBatch=null;$('saveBatch').disabled=true;$('batchPreview').replaceChildren();
  try{
   if(!session)throw Error('Faça login primeiro.');
-  const items=JSON.parse($('batch').value);
+  const items=JSON.parse(raw);
   if(!Array.isArray(items)||items.length<1||items.length>10)throw Error('Envie uma lista JSON de 1 a 10 questões.');
-  const mapped=[];const seen=new Set(rows.map(x=>normalize(x.enunciado)));
+  const mapped=[];const seen=new Set();
   for(let i=0;i<items.length;i++){
    const x=items[i];if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Questão '+(i+1)+': formato inválido.');
    for(const k of ['disciplina','assunto','enunciado','gabarito','resolucao'])if(typeof x[k]!=='string'||!x[k].trim())throw Error('Questão '+(i+1)+': campo obrigatório ausente: '+k);
    if(x.enunciado.length>15000||x.resolucao.length>20000)throw Error('Questão '+(i+1)+': texto muito longo para este importador.');
    const d=disciplines.find(d=>normalize(d.nome)===normalize(x.disciplina));if(!d)throw Error('Questão '+(i+1)+': disciplina não cadastrada: '+x.disciplina);
    const t=topics.find(t=>t.disciplina_id===d.id&&normalize(t.nome)===normalize(x.assunto));if(!t)throw Error('Questão '+(i+1)+': assunto não cadastrado em '+d.nome+': '+x.assunto);
-   const n=normalize(x.enunciado);if(seen.has(n))throw Error('Questão '+(i+1)+': enunciado repetido no lote ou entre as questões carregadas.');seen.add(n);
+   const n=normalize(x.enunciado).replace(/\s+/g,' ');if(seen.has(n))throw Error('Questão '+(i+1)+': enunciado repetido no lote.');seen.add(n);
    if(x.acesso!==undefined&&!['gratuito','premium'].includes(x.acesso))throw Error('Questão '+(i+1)+': acesso deve ser gratuito ou premium.');
    const multi=x.alternativas!==undefined;
     if(multi&&!validChoiceArray(x.alternativas))throw Error('Questão '+(i+1)+': informe quatro ou cinco alternativas não vazias.');
     if(multi&&!validChoiceKey(x.gabarito.trim().toUpperCase(),x.alternativas.length))throw Error('Questão '+(i+1)+': gabarito fora das alternativas existentes.');
     mapped.push({assunto_id:t.id,enunciado:x.enunciado.trim(),alternativas:multi?x.alternativas.map(v=>v.trim()):null,tipo:multi?'multipla_escolha':'resposta_curta',acesso:x.acesso||'premium',status:'rascunho',fonte:String(x.fonte||'').trim(),resposta:multi?x.gabarito.trim().toUpperCase():x.gabarito.trim(),resolucao:x.resolucao.trim()});
   }
+  batchMessage('Conferindo duplicatas no banco…');
+  const duplicates=await findBatchDuplicates(mapped,s,seq);
+  if(s!==session||seq!==batchSeq||raw!==$('batch').value||duplicates===null)return;
+  const ix=mapped.findIndex(x=>duplicates.has(normalize(x.enunciado).replace(/\s+/g,' ')));
+  if(ix>=0)throw Error('Questão '+(ix+1)+': enunciado já cadastrado no banco.');
   validatedBatch=mapped;$('saveBatch').disabled=false;
   batchMessage(mapped.length+' questão(ões) validadas. Confira abaixo e toque em Importar.');
   for(let i=0;i<mapped.length;i++){const div=document.createElement('div');div.className='item';div.textContent=(i+1)+'. '+mapped[i].enunciado.slice(0,220)+(mapped[i].enunciado.length>220?'…':'')+' — rascunho · '+mapped[i].acesso;$('batchPreview').append(div)}
- }catch(e){batchMessage('Validação interrompida: '+e.message)}
+ }catch(e){if(s===session&&seq===batchSeq)batchMessage('Validação interrompida: '+e.message)}finally{if(seq===batchSeq)$('validateBatch').disabled=false}
 }
 async function saveBatch(){
  if(!validatedBatch||!session)return;
@@ -116,10 +225,10 @@ async function saveBatch(){
  }catch(e){batchMessage('Importação interrompida após '+done+' questão(ões) completas. Não reenvie o lote inteiro sem conferir o banco: '+e.message);try{await load()}catch{}}
  finally{$('validateBatch').disabled=false}
 }
-$('toggleImporter').onclick=()=>{show('importer',$('importer').classList.contains('hidden'));$('importer').scrollIntoView({behavior:'smooth'})};
+$('toggleImporter').onclick=()=>{if(!validatedBatch)$('validateBatch').disabled=false;show('importer',$('importer').classList.contains('hidden'));$('importer').scrollIntoView({behavior:'smooth'})};
 $('validateBatch').onclick=validateBatch;
 $('saveBatch').onclick=saveBatch;
-$('batch').addEventListener('input',()=>{validatedBatch=null;$('saveBatch').disabled=true;batchMessage('Texto alterado. Valide novamente antes de importar.')});
+$('batch').addEventListener('input',()=>{++batchSeq;$('validateBatch').disabled=false;validatedBatch=null;$('saveBatch').disabled=true;batchMessage('Texto alterado. Valide novamente antes de importar.')});
 
 function refreshTopicManager(){
  show('toggleTopics',role==='admin');
@@ -140,14 +249,14 @@ $('createTopic').onclick=async()=>{
   if(latest.some(t=>normalize(t.nome)===normalize(nome))){msg.textContent='Este assunto já existe nesta disciplina. Atualizando catálogo.';await load();return;}
   await req('/rest/v1/assuntos',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({nome,disciplina_id})});inserted=true;
   const current=await req('/rest/v1/assuntos?select=id,nome,disciplina_id&order=nome');
-  topics=current;const previous=$('discipline').value;fillSelects();if(disciplines.some(d=>d.id===previous)){$('discipline').value=previous;updateTopics()}render();
+  topics=current;fillFilters();const previous=$('discipline').value;fillSelects();if(disciplines.some(d=>d.id===previous)){$('discipline').value=previous;updateTopics()}render();
   validatedBatch=null;$('saveBatch').disabled=true;$('batchPreview').replaceChildren();
   $('newTopicName').value='';msg.textContent=current.some(t=>t.disciplina_id===disciplina_id&&normalize(t.nome)===normalize(nome))?'Assunto cadastrado e confirmado. Valide novamente o lote.':'Cadastro enviado, mas não localizado na leitura. Confira o banco antes de repetir.';
  }catch(e){msg.textContent=(inserted?'Cadastro enviado; falha ao atualizar. Não repita sem conferir: ':'Não foi possível cadastrar. Confira as permissões do Supabase: ')+e.message;}
  finally{btn.disabled=false;}
 };
 
-async function bulkChange(target){if(busy||role!=='admin'||!session)return;const chosen=visible().filter(x=>selected.has(x.id)&&x.status!==target);if(!chosen.length){$('bulkMsg').textContent='Nenhuma alteração necessária.';return}if(!confirm((target==='publicada'?'Publicar ':'Arquivar como rascunho ')+chosen.length+' questão(ões)? '+(target==='publicada'?'Confirme a revisão pedagógica.':'O histórico será preservado.')))return;busy=true;const controls=[...document.querySelectorAll('button,input,select,textarea')].map(e=>[e,e.disabled]);for(const [e] of controls)e.disabled=true;let done=0;const errors=[];try{for(const x of chosen){try{const id=encodeURIComponent(x.id);const fresh=await req('/rest/v1/questoes?select=id,status,tipo,enunciado,alternativas&id=eq.'+id);if(fresh.length!==1||fresh[0].status!==x.status)throw Error('Questão alterada ou não localizada');if(target==='publicada'){const q=fresh[0];const g=await req('/rest/v1/gabaritos?select=resposta,resolucao&questao_id=eq.'+id);if(q.tipo!=='multipla_escolha'||!String(q.enunciado||'').trim()||!validChoiceArray(q.alternativas)||new Set(q.alternativas.map(normalize)).size!==q.alternativas.length)throw Error('Questão incompleta ou alternativas inválidas');if(g.length!==1||!validChoiceKey(g[0].resposta,q.alternativas.length)||!String(g[0].resolucao||'').trim())throw Error('Gabarito ou resolução inválidos')}const r=await req('/rest/v1/questoes?id=eq.'+id+'&status=eq.'+encodeURIComponent(x.status),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status:target})});if(!Array.isArray(r)||r.length!==1||r[0].status!==target)throw Error('Alteração não confirmada');done++}catch(e){errors.push(x.enunciado.slice(0,80)+' — '+e.message)}$('bulkMsg').textContent='Processadas: '+(done+errors.length)+'/'+chosen.length}try{await load()}catch(e){errors.push('Falha ao atualizar: '+e.message)}}finally{busy=false;for(const [e,d] of controls)e.disabled=d;selected.clear();render();$('bulkMsg').textContent=done+' alteração(ões) confirmada(s). '+errors.length+' ocorrência(s).'+(errors.length?'\n'+errors.join('\n'):'')}}
+async function bulkChange(target){if(busy||loadingQuestions||role!=='admin'||!session)return;const chosen=visible().filter(x=>selected.has(x.id)&&x.status!==target);if(!chosen.length){$('bulkMsg').textContent='Nenhuma alteração necessária.';return}if(!confirm((target==='publicada'?'Publicar ':'Arquivar como rascunho ')+chosen.length+' questão(ões)? '+(target==='publicada'?'Confirme a revisão pedagógica.':'O histórico será preservado.')))return;busy=true;const controls=[...document.querySelectorAll('button,input,select,textarea')].map(e=>[e,e.disabled]);for(const [e] of controls)e.disabled=true;let done=0;const errors=[];try{for(const x of chosen){try{const id=encodeURIComponent(x.id);const fresh=await req('/rest/v1/questoes?select=id,status,tipo,enunciado,alternativas&id=eq.'+id);if(fresh.length!==1||fresh[0].status!==x.status)throw Error('Questão alterada ou não localizada');if(target==='publicada'){const q=fresh[0];const g=await req('/rest/v1/gabaritos?select=resposta,resolucao&questao_id=eq.'+id);if(q.tipo!=='multipla_escolha'||!String(q.enunciado||'').trim()||!validChoiceArray(q.alternativas)||new Set(q.alternativas.map(normalize)).size!==q.alternativas.length)throw Error('Questão incompleta ou alternativas inválidas');if(g.length!==1||!validChoiceKey(g[0].resposta,q.alternativas.length)||!String(g[0].resolucao||'').trim())throw Error('Gabarito ou resolução inválidos')}const r=await req('/rest/v1/questoes?id=eq.'+id+'&status=eq.'+encodeURIComponent(x.status),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status:target})});if(!Array.isArray(r)||r.length!==1||r[0].status!==target)throw Error('Alteração não confirmada');done++}catch(e){errors.push(x.enunciado.slice(0,80)+' — '+e.message)}$('bulkMsg').textContent='Processadas: '+(done+errors.length)+'/'+chosen.length}try{await load()}catch(e){errors.push('Falha ao atualizar: '+e.message)}}finally{busy=false;for(const [e,d] of controls)e.disabled=d;selected.clear();render();$('bulkMsg').textContent=done+' alteração(ões) confirmada(s). '+errors.length+' ocorrência(s).'+(errors.length?'\n'+errors.join('\n'):'')}}
 $('pub').onclick=()=>bulkChange('publicada');$('arc').onclick=()=>bulkChange('rascunho');
 
 function mathRender(el){if(typeof window.renderMathInElement!=='function')return false;window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,trust:false,maxExpand:1000,maxSize:20});return true}
