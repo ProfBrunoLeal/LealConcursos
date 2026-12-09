@@ -220,6 +220,11 @@
   .price-card li{padding:9px 0 9px 28px; position:relative; border-top:1px solid #e6e9f2; font-size:.96rem}
   .price-card li::before{content:"✓"; position:absolute; left:2px; color:#0e8a47; font-weight:800}
   .price-card .btn{width:100%}
+  .price-card .payment-options{display:grid; gap:10px; min-width:0}
+  .price-card .payment-options .btn{min-width:0; padding-inline:14px; text-align:center; line-height:1.25}
+  .price-card .payment-options .btn-blue{background:#123a88; color:#fff}
+  .price-card .payment-options .btn-blue:hover{background:#0f2a6b}
+  .price-card .payment-options .btn:focus-visible{outline:3px solid #123a88; outline-offset:3px}
   .price-card .fine{font-size:.83rem; color:#5a6275; margin-top:12px; text-align:center}
   .transparency{
     margin-top:22px; background:var(--navy-2); border:1px solid #26366b; border-left:4px solid #f59e0b;
@@ -614,9 +619,11 @@
             <li>Suporte tira-dúvidas direto no WhatsApp</li>
             <li>Módulos finais (21 no total) publicados semanalmente, sem custo extra</li>
           </ul>
-          <a class="btn btn-zap" href="https://wa.me/5521973803201?text=Ol%C3%A1%2C%20Prof.%20Bruno!%20Quero%20garantir%20minha%20vaga%20no%20Curso%20Online%20de%20Matem%C3%A1tica%20B%C3%A1sica%20por%20R%24%20100%20no%20Pix." target="_blank" rel="noopener">Garantir por R$ 100 no Pix</a>
-          <a class="btn btn-blue" href="https://pag.ae/82qpX4gem" target="_blank" rel="noopener" style="margin-top:10px">Pagar com cartão · PagBank</a>
-          <p class="fine">Curso On-line de Matemática para Concursos · R$ 100,00 no PagBank. Pagou no cartão? Envie o comprovante no WhatsApp para liberação imediata do acesso.</p>
+          <div class="payment-options" role="group" aria-label="Formas de pagamento">
+            <a class="btn btn-zap" href="https://wa.me/5521973803201?text=Ol%C3%A1%2C%20Prof.%20Bruno!%20Quero%20garantir%20minha%20vaga%20no%20Curso%20Online%20de%20Matem%C3%A1tica%20B%C3%A1sica%20por%20R%24%20100%20no%20Pix." target="_blank" rel="noopener">Pagar no Pix</a>
+            <a class="btn btn-blue" href="https://pag.ae/82qpX4gem" target="_blank" rel="noopener">Pagar com cartão · PagBank</a>
+          </div>
+          <p class="fine">Pagou no cartão? Envie o comprovante pelo WhatsApp para liberar seu acesso.</p>
         </aside>
       </div>
     </div>
