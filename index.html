@@ -16,8 +16,9 @@ html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:40px 0 48px}
-.logo{font-weight:700;letter-spacing:.02em;margin-bottom:24px}
-.logo-svg{height:52px;width:auto;display:block}
+.logo{width:124px;height:124px;margin-bottom:16px;overflow:hidden;border-radius:14px;background:#101728}
+.logo img{display:block;width:100%;height:100%;transform:scale(1.24)}
+@media(max-width:760px){.logo{width:108px;height:108px;margin-bottom:14px}}
 h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;margin:0 0 14px;max-width:17em}
 .hero p{font-size:1.05rem;max-width:36em;opacity:.93;margin:0 0 22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
@@ -125,14 +126,7 @@ summary small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
 
 <header class="hero">
   <div class="wrap">
-    <div class="logo"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 64" role="img" aria-label="Leal Concursos">
-<defs><linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14d8b0"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs>
-<rect x="4" y="4" width="56" height="56" rx="16" fill="url(#gh)"/>
-<path d="M22 17V43H36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M32 35L45 22M36 22H45V31" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="74" y="36" font-family="Montserrat,'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="31" font-weight="800" letter-spacing="1.5" fill="#ffffff">LEAL</text>
-<text x="75" y="53" font-family="Montserrat,'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="4.4" fill="#14d8b0">CONCURSOS</text>
-</svg></div>
+    <div class="logo"><img src="logo-leal-concursos.webp" alt="Leal Concursos" width="360" height="360" fetchpriority="high"></div>
     <div class="heroin"><div class="txt">
     <h1>Sua aprovação em escolas técnicas e carreiras militares começa aqui.</h1>
     <p>Curso com todas as matérias, em turmas presenciais na Vila São Luís, Duque de Caxias, e preparação online de Matemática Básica com o Prof. Bruno Leal (29 anos de experiência).</p>
