@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leal Concursos | Portal do Aluno</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#142b44;background:#eef3f8}*{box-sizing:border-box}body{margin:0}header{background:#071d36;color:white;border-bottom:4px solid #d5aa45;padding:22px 16px}.wrap{max-width:920px;margin:auto}.brand{font-size:27px;font-weight:850}.gold{color:#e6c66e}main{padding:20px 16px}.card{background:white;border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 5px 18px #183b5512}h1{font-size:25px;margin:0 0 12px}h2{font-size:20px}p{line-height:1.55}.muted{color:#60768a;font-size:14px}.hidden{display:none!important}label.field{display:block;font-weight:700;margin:15px 0 7px}input[type=email],input[type=password],select{width:100%;padding:12px;border:1.5px solid #c7d5e1;border-radius:9px;font:inherit}button{border:0;background:#0a3762;color:#fff;border-radius:9px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}button.secondary{background:#e5edf5;color:#153a5e}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.notice{padding:14px;border-radius:10px;background:#eaf2fa;white-space:pre-wrap}.notice.error{background:#fff0ee;color:#9e2c20}.notice.ok{background:#e8f7ed;color:#17653c}.pill{display:inline-block;border-radius:99px;background:#edf3f9;padding:5px 10px;font-size:13px}.option{display:flex;align-items:flex-start;gap:10px;border:1.5px solid #d4e0e9;border-radius:11px;padding:13px;margin:10px 0;cursor:pointer}.option:has(input:checked){background:#edf5ff;border-color:#0a3762}.option input{margin-top:4px}.question{font-size:18px;font-weight:650;white-space:pre-wrap}.progress{height:9px;background:#e8edf3;border-radius:9px;overflow:hidden}.progress>div{height:100%;background:#d5aa45}.score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.score>div{background:#edf3f9;padding:18px;border-radius:12px}.score strong{display:block;font-size:30px}.review{border-top:1px solid #dbe4ec;padding:15px 0}.review p{white-space:pre-wrap}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{flex:1}footer{text-align:center;color:#61768a;font-size:12px;padding:16px}.warning{background:#fff6dc;border:1px solid #e6d08d;border-radius:10px;padding:13px;margin:12px 0}@media(max-width:600px){.card{padding:17px}.row>*{flex-basis:100%}.actions button{flex-basis:100%}.brand{font-size:23px}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+<style>#stem,.option > .option-content,.review p{min-width:0;overflow-wrap:break-word;white-space:pre-wrap}.katex{white-space:nowrap;overflow-wrap:normal;word-break:normal}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0}.option > .option-content{flex:1;min-width:0;overflow-x:auto;padding:3px 0}.option > input{flex:none}.option{align-items:center}</style>
+<style>.question-figure{display:block;max-width:100%;max-height:70vh;width:auto;height:auto;object-fit:contain;margin:12px auto}.option > .option-content{overflow-y:hidden}.option > .option-content .question-figure{max-height:45vh}</style><style>.figure-error{display:block;font-size:14px;font-weight:400;color:#9e2c20;white-space:normal}#stem,.option > .option-content,.review p{overflow-wrap:anywhere}.katex{overflow-wrap:normal}.option > .option-content{scrollbar-width:none}.option > .option-content::-webkit-scrollbar{display:none}</style><style>.review-stem{font-weight:700;color:#142b44;margin:12px 0}.review-option{padding:9px 12px;margin:6px 0;border:1px solid #d4e0e9;border-radius:9px;white-space:pre-wrap}.review-option.correct{background:#e8f7ed;border-color:#74bb90;color:#155b36}.review-option.wrong{background:#fff0ee;border-color:#df968c;color:#922b20}.review-status{font-weight:700}.review-status.correct{color:#17653c}.review-status.wrong{color:#9e2c20}.review-option{overflow-x:auto;overflow-wrap:anywhere}</style></head>
+<body>
+<header><a style="color:white" href="Leal-Portal-12.html">← Voltar ao portal</a><div class="wrap"><div class="brand">LEAL CONCURSOS</div><div class="gold">#incomparável · Portal do Aluno · Simulados online</div></div></header>
+<main class="wrap">
+<section class="card" id="loginPanel"><h1>Entre na sua conta</h1><p class="muted">Utilize a conta de aluno cadastrada no Leal Concursos.</p><label class="field" for="email">E-mail</label><input id="email" type="email" autocomplete="email"><label class="field" for="password">Senha</label><input id="password" type="password" autocomplete="current-password"><div class="actions"><button id="login">Entrar</button><button id="signup" class="secondary">Criar conta</button></div><p class="muted">O cadastro poderá exigir confirmação por e-mail. Para recuperar a senha, utilize a <a href="https://profbrunoleal.github.io/lealconcursos/recuperar-senha.html">página de recuperação</a>.</p></section>
+<section class="card hidden" id="homePanel"><div class="row"><div><h1>Meu espaço de estudos</h1><strong id="total12"></strong> <button class="secondary" id="reload12" onclick="if(!busy)displaySession()">Atualizar catálogo</button><p id="account" class="muted"></p></div><div style="flex:0 0 auto"><button class="secondary" id="logout">Sair</button></div></div><p class="muted">Escolha uma disciplina e, se desejar, um assunto específico. O simulado utilizará somente questões gratuitas e publicadas.</p><label class="field" for="discipline">Disciplina</label><select id="discipline" disabled><option value="">Carregando disciplinas…</option></select><label class="field" for="subject">Assunto</label><select id="subject" disabled><option value="">Todos os assuntos</option></select><label class="field" for="amount">Quantidade solicitada</label><select id="amount"><option value="1">1 questão</option><option value="5" selected>Até 5 questões</option><option value="10">Até 10 questões</option><option value="20">Até 20 questões</option></select><p class="muted" id="availability">Carregando disponibilidade…</p><div class="actions"><button id="start">Iniciar novo simulado</button><button id="resume" class="secondary">Continuar simulado pendente</button></div></section>
+<section class="card hidden" id="quizPanel"><div class="row"><h1 id="counter">Questão</h1><span class="pill" id="answered">0 respondidas</span></div><div class="progress"><div id="bar" style="width:0%"></div></div><p id="stem" class="question"></p><div id="options" role="group" aria-label="Alternativas"></div><div class="actions"><button id="prev" class="secondary">Anterior</button><button id="next" class="secondary">Próxima</button><button id="finish">Finalizar e corrigir</button></div><p class="muted">As respostas são enviadas ao servidor apenas ao finalizar. As marcações ficam neste navegador até a correção.</p></section>
+<section class="card hidden" id="resultPanel"><h1>Resultado do simulado</h1><div class="score"><div>Acertos<strong id="scoreHits">—</strong></div><div>Aproveitamento<strong id="scorePct">—</strong></div></div><div class="actions"><button id="anotherTop">Realizar novo simulado</button><button id="homeTop" class="secondary">Voltar ao portal</button></div><h2>Correção comentada</h2><div id="review"></div><div class="actions"><button id="another">Realizar novo simulado</button><button id="homeBottom" class="secondary">Voltar ao portal</button></div></section>
+<section class="card"><div id="notice" class="notice" role="status" aria-live="polite">Inicializando portal…</div></section>
+<footer>Leal Concursos · #incomparável</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+const URL_SUPABASE='https://vppizvieeggbzwkqtoss.supabase.co';
+const CHAVE_PUBLICA='sb_publishable_669pWt20h8OoG9NWiDkEMA_nm2jIjHF';
+const $=id=>document.getElementById(id);
+const panels=['loginPanel','homePanel','quizPanel','resultPanel'];
+const show=id=>panels.forEach(x=>$(x).classList.toggle('hidden',x!==id));
+const msg=(text,type='')=>{$('notice').textContent=text;$('notice').className='notice'+(type?' '+type:'')};
+let db=null,attemptId=null,questions=[],answers=[],position=0,busy=false;
+let catalog=[],catalogLoaded=false;
+const setBusy=state=>{busy=state;for(const id of ['login','signup','start','resume','finish','prev','next','logout','another','anotherTop','homeTop','homeBottom'])$(id).disabled=state;updateStartState()};
+function errorText(error){return error?.message||String(error||'Erro desconhecido')}
+const CHOICE_LETTERS='ABCDE';
+function validAlternatives(value){return Array.isArray(value)&&(value.length===4||value.length===5)&&value.every(v=>typeof v==='string'&&v.trim())}
+function canAnswer(value,options){return typeof value==='string'&&/^[A-E]$/.test(value)&&CHOICE_LETTERS.indexOf(value)<options.length}
+function validQuestions(q){return Array.isArray(q)&&q.length>0&&q.every(x=>x&&typeof x.questao_id==='string'&&typeof x.enunciado==='string'&&validAlternatives(x.alternativas))}
+let owner11='',who11='';
+function key11(){return 'leal11:'+owner11+':'+attemptId}
+function draft11(){try{localStorage.setItem(key11(),JSON.stringify(Object.fromEntries(questions.map((q,i)=>[q.questao_id,answers[i]]))))}catch{msg('Não foi possível guardar as marcações neste navegador.','error')}}
+function loadQuiz(data){if(!data?.simulado_id||!validQuestions(data.questoes))throw Error('O servidor retornou um simulado inválido.');attemptId=data.simulado_id;owner11=who11;questions=data.questoes;let draft={};try{draft=JSON.parse(localStorage.getItem(key11()))||{}}catch{}answers=questions.map(q=>canAnswer(draft[q.questao_id],q.alternativas)?draft[q.questao_id]:canAnswer(q.resposta,q.alternativas)?q.resposta:'');position=0;show('quizPanel');renderQuestion()}
+function mathRender(el){if(typeof window.renderMathInElement!=='function')return false;window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,trust:false,maxExpand:1000,maxSize:20});return true}
+function renderSafeMath(el){try{mathRender(el)}catch(e){console.warn("Falha na renderização matemática",e)}}
+function renderContent(el,value){
+ el.replaceChildren();const text=String(value??'');const re=/\[\[\s*imagem\s*:\s*([^\]\r\n]+?)\s*\]\]/gi;let last=0;
+ for(const m of text.matchAll(re)){
+  el.append(document.createTextNode(text.slice(last,m.index)));
+  const name=m[1].trim();
+  if(/^[a-z0-9-]+\.(?:png|jpe?g|webp)$/i.test(name)){
+   const img=document.createElement('img');img.className='question-figure';img.alt='Figura da questão';img.decoding='async';
+   img.addEventListener('error',()=>{const fallback=document.createElement('span');fallback.className='figure-error';fallback.textContent='Figura indisponível. Confira a conexão ou o arquivo no Storage.';img.replaceWith(fallback)},{once:true});
+   img.src=URL_SUPABASE+'/storage/v1/object/public/questoes-imagens/'+encodeURIComponent(name);el.append(img);
+  }else{const fallback=document.createElement('span');fallback.className='figure-error';fallback.textContent='Referência de figura inválida.';el.append(fallback)}
+  last=m.index+m[0].length;
+ }
+ el.append(document.createTextNode(text.slice(last)));renderSafeMath(el);
+}
+function renderQuestion(){const q=questions[position];$('counter').textContent=`Questão ${position+1} de ${questions.length}`;$('answered').textContent=`${answers.filter(Boolean).length} respondida(s)`;$('bar').style.width=`${100*(position+1)/questions.length}%`;renderContent($('stem'),q.enunciado);const root=$('options');root.replaceChildren();q.alternativas.forEach((text,i)=>{const letter='ABCDE'[i],lab=document.createElement('label'),radio=document.createElement('input'),span=document.createElement('span');lab.className='option';radio.type='radio';radio.name='resposta';radio.value=letter;radio.checked=answers[position]===letter;radio.addEventListener('change',()=>{answers[position]=letter;draft11();$('answered').textContent=`${answers.filter(Boolean).length} respondida(s)`});span.className='option-content';lab.append(radio,span);root.append(lab);renderContent(span,letter+') '+String(text))});$('prev').disabled=position===0;$('next').disabled=position===questions.length-1}
+async function requireSession(){const {data,error}=await db.auth.getUser();if(error||!data?.user)throw Error('Sessão inválida. Faça login novamente.');who11=data.user.id;return data.user}
+function updateStartState(){
+  $('start').disabled=busy||!catalogLoaded||!$('discipline').value||!$('amount').value;
+}
+function populateSubjects(){
+  const id=$('discipline').value;
+  const d=catalog.find(x=>x.id===id);
+  $('subject').replaceChildren(new Option('Todos os assuntos',''));
+  for(const a of (d?.assuntos||[]))$('subject').add(new Option(a.nome+" ("+a.disponiveis+")",a.id));
+  $('subject').disabled=!d||!(d.assuntos||[]).length;
+  updateAvailability();
+  updateStartState();
+}
+function updateAvailability(){
+  const d=catalog.find(x=>x.id===$('discipline').value);
+  const a=d?.assuntos?.find(x=>x.id===$('subject').value);
+  const total=a?Number(a.disponiveis||0):Number(d?.disponiveis||0);
+  const limit=Math.min(20,total),choice=Number($('amount').value)||5;
+  $('amount').replaceChildren();
+  for(let i=1;i<=limit;i++)$('amount').add(new Option(i+(i===1?' questão':' questões'),String(i)));
+  $('amount').disabled=!limit;
+  if(limit)$('amount').value=String(Math.min(choice,limit));
+  $('availability').textContent=!d?'Selecione uma disciplina.':total+' disponíveis. Até '+limit+' por simulado.';
+  updateStartState();
+}
+let requested12=new URLSearchParams(location.search);
+function select12(){
+ const d=catalog.find(x=>x.nome===requested12.get('d'));
+ const a=d?.assuntos.find(x=>x.nome===requested12.get('t'));
+ if(d)$('discipline').value=d.id;
+ populateSubjects();
+ if(a){$('subject').value=a.id;updateAvailability()}
+ else if(requested12.has('t'))msg('O assunto escolhido está indisponível. Escolha outro.','error');
+ requested12=new URLSearchParams();
+}
+async function loadCatalog(){
+  $('total12').textContent='Consultando o catálogo…';catalogLoaded=false;updateStartState();
+  $('discipline').disabled=true;
+  try{
+    const {data,error}=await db.rpc('listar_filtros_simulado_v9');
+    if(error)throw error;
+    if(!Array.isArray(data))throw Error('Catálogo inválido.');
+    catalog=data.filter(d=>Number(d.disponiveis)>0).map(d=>({...d,assuntos:(d.assuntos||[]).filter(a=>Number(a.disponiveis)>0)}));
+    $('total12').textContent=catalog.reduce((n,d)=>n+Number(d.disponiveis),0)+' questões gratuitas disponíveis agora';
+    $('discipline').replaceChildren(new Option('Selecione uma disciplina',''));
+    for(const d of catalog)$('discipline').add(new Option(d.nome+" ("+d.disponiveis+")",d.id));
+    $('discipline').disabled=false;
+    catalogLoaded=true;
+    select12();
+  }catch(e){
+    $('total12').textContent='Catálogo indisponível';$('discipline').replaceChildren(new Option('Filtros indisponíveis',''));
+    $('subject').replaceChildren(new Option('Todos os assuntos',''));
+    $('subject').disabled=true;
+    $('availability').textContent='Não foi possível carregar as disciplinas. Use Atualizar catálogo para tentar novamente.';
+    msg('Falha ao carregar filtros: '+errorText(e),'error');
+  }
+  updateStartState();
+}
+async function displaySession(){const {data}=await db.auth.getSession();if(data?.session){try{const user=await requireSession();$('account').textContent='Conectado como '+(user.email||'aluno');show('homePanel');msg('Sessão autenticada. Você pode iniciar ou recuperar um simulado.','ok');await loadCatalog();return}catch{}}show('loginPanel');msg('Entre com sua conta para continuar.')}
+async function authenticate(register=false){if(busy)return;const email=$('email').value.trim(),password=$('password').value;if(!email||!password)return msg('Informe seu e-mail e senha.','error');setBusy(true);try{if(register){const {error}=await db.auth.signUp({email,password});if(error)throw error;msg('Cadastro solicitado. Verifique seu e-mail para confirmar a conta, se necessário.','ok')}else{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;$('password').value='';await displaySession()}}catch(e){msg('Não foi possível autenticar: '+errorText(e),'error')}finally{setBusy(false)}}
+async function start(){if(busy)return;setBusy(true);try{await requireSession();const {data,error}=await db.rpc('iniciar_simulado_v9',{p_quantidade:Number($('amount').value),p_disciplina_id:$('discipline').value||null,p_assunto_id:$('subject').value||null});if(error)throw error;loadQuiz(data);msg('Simulado iniciado! Responda às questões e finalize quando terminar.','ok')}catch(e){msg('Não foi possível iniciar: '+errorText(e)+'\nSe houver um simulado pendente, use “Continuar simulado pendente”.','error')}finally{setBusy(false)}}
+async function resume(){if(busy)return;setBusy(true);try{await requireSession();const {data,error}=await db.rpc('recuperar_simulado_v8');if(error)throw error;if(!data?.encontrado){attemptId=null;questions=[];answers=[];show('homePanel');msg('Nenhum simulado em andamento.','ok');return}loadQuiz(data);msg('Simulado recuperado! Confira as marcações recuperadas neste navegador.','ok')}catch(e){msg('Falha ao recuperar: '+errorText(e),'error')}finally{setBusy(false)}}
+function renderReviewItem(root,item,i,original){
+  const section=document.createElement('section');
+  section.className='review';
+  const title=document.createElement('h3');
+  title.textContent=`Questão ${item.ordem||i+1}`;
+  section.append(title);
+  if(original&&typeof original.enunciado==='string'){
+    const stem=document.createElement('p');stem.className='review-stem';section.append(stem);renderContent(stem,original.enunciado);
+  }
+  const chosen=String(item.resposta_aluno||'').toUpperCase();
+  const correct=String(item.gabarito||'').toUpperCase();
+  if(original&&validAlternatives(original.alternativas)){
+    original.alternativas.forEach((value,index)=>{
+      const letter='ABCDE'[index];
+      const option=document.createElement('div');option.className='review-option';
+      if(letter===correct)option.classList.add('correct');
+      else if(letter===chosen&&!item.correta)option.classList.add('wrong');
+      const suffix=letter===correct?' — Gabarito':letter===chosen?' — Sua resposta':'';
+      renderContent(option,`${letter}) ${String(value)}${suffix}`);
+      section.append(option);
+    });
+  }
+  const status=document.createElement('p');status.className='review-status '+(item.correta?'correct':'wrong');
+  status.textContent=`Sua resposta: ${chosen||'—'} | Gabarito: ${correct||'—'} | ${item.correta?'Correta':'Incorreta'}`;
+  const resolution=document.createElement('p');
+  renderContent(resolution,'Resolução: '+(item.resolucao||'Não disponível.'));
+  section.append(status,resolution);root.append(section);
+}
+async function finish(){
+  if(busy||!attemptId)return;
+  const missing=questions.filter((q,i)=>!canAnswer(answers[i],q.alternativas)).length;
+  if(missing){msg(`Responda todas as questões antes de finalizar. Faltam ${missing}.`,'error');return}
+  if(!confirm('Finalizar definitivamente este simulado e receber a correção?'))return;
+  setBusy(true);
+  try{
+    await requireSession();if(who11!==owner11)throw Error('A conta mudou. Entre na conta que iniciou a prova.');
+    const payload=questions.map((q,i)=>({questao_id:q.questao_id,resposta:answers[i]}));
+    const {data,error}=await db.rpc('finalizar_simulado_v8',{p_simulado_id:attemptId,p_respostas:payload});
+    if(error)throw error;
+    if(!data||!Array.isArray(data.questoes))throw Error('Resultado inesperado do servidor.');
+    try{localStorage.removeItem(key11())}catch{}$('scoreHits').textContent=`${data.acertos} de ${data.total}`;
+    $('scorePct').textContent=`${data.percentual}%`;
+    const root=$('review');root.replaceChildren();
+    const byId=new Map(questions.map(q=>[String(q.questao_id),q]));
+    data.questoes.forEach((item,i)=>{
+      // A ordem devolvida pelo servidor corresponde à ordem original do simulado.
+      // Quando houver ID no resultado, ele tem prioridade para evitar associações incorretas.
+      const original=item.questao_id!=null?byId.get(String(item.questao_id)):(questions[i]||null);
+      renderReviewItem(root,item,i,original);
+    });
+    attemptId=null;questions=[];answers=[];
+    show('resultPanel');msg('Simulado finalizado e corrigido pelo servidor.','ok');
+  }catch(e){msg('Falha ao finalizar: '+errorText(e)+'\nNão tente novamente antes de verificar a situação da tentativa.','error')}
+  finally{setBusy(false)}
+}
+async function returnHome(newQuiz){if(busy)return;setBusy(true);const previous={discipline:$('discipline').value,subject:$('subject').value};try{await displaySession();if(!$('homePanel').classList.contains('hidden')){if(newQuiz&&catalogLoaded){$('discipline').value=previous.discipline;populateSubjects();$('subject').value=previous.subject;updateAvailability();} $('review').replaceChildren();window.scrollTo(0,0);if(newQuiz)$('discipline').focus();}}finally{setBusy(false)}}
+$('discipline').addEventListener('change',populateSubjects);$('subject').addEventListener('change',updateAvailability);
+$('login').onclick=()=>authenticate(false);$('signup').onclick=()=>authenticate(true);$('start').onclick=start;$('resume').onclick=resume;$('finish').onclick=finish;$('prev').onclick=()=>{if(position>0){position--;renderQuestion()}};$('next').onclick=()=>{if(position<questions.length-1){position++;renderQuestion()}};for(const id of ['another','anotherTop','homeTop','homeBottom'])$(id).onclick=()=>returnHome(id.startsWith('another')); $('logout').onclick=async()=>{if(busy)return;setBusy(true);try{await db.auth.signOut();attemptId=null;questions=[];answers=[];catalogLoaded=false;show('loginPanel');msg('Sessão encerrada.')}catch(e){msg(errorText(e),'error')}finally{setBusy(false)}};
+(async()=>{try{
+  if(!window.supabase?.createClient)throw Error('Biblioteca do Supabase indisponível. Verifique a conexão.');
+  db=window.supabase.createClient(URL_SUPABASE,CHAVE_PUBLICA,{auth:{storageKey:"leal-online11",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  
+  await displaySession();
+}catch(e){msg('Falha ao inicializar: '+errorText(e),'error')}})();
+</script>
+</body></html>
